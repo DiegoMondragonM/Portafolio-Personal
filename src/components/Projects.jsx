@@ -31,7 +31,7 @@ function Projects() {
                 <Link className="card-link-primary" to={`/projects/${project.id}`}>
                   Ver proyecto
                 </Link>
-                {project.repoLinks ? (
+                {project.repoLinks || project.repoNote ? (
                   <button className="repo-trigger" type="button" onClick={() => setRepoModalProject(project)}>
                     Ver repositorio
                   </button>
@@ -63,13 +63,19 @@ function Projects() {
                 ×
               </button>
             </div>
+            {repoModalProject.repoNote && <p className="repo-note">{repoModalProject.repoNote}</p>}
             <div className="repo-options">
-              {repoModalProject.repoLinks.map((repo) => (
-                <a key={repo.url} href={repo.url} target="_blank" rel="noreferrer">
-                  <span>{repo.label}</span>
-                  <small>{repo.url.replace('https://github.com/', '')}</small>
-                </a>
-              ))}
+              {(repoModalProject.repoLinks ?? [
+                {
+                  label: 'Repositorio',
+                  url: repoModalProject.repoUrl,
+                },
+              ]).map((repo) => (
+                  <a key={repo.url} href={repo.url} target="_blank" rel="noreferrer">
+                    <span>{repo.label}</span>
+                    <small>{repo.url.replace('https://github.com/', '')}</small>
+                  </a>
+                ))}
             </div>
           </div>
         </div>

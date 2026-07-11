@@ -13,6 +13,7 @@ function ProjectDetail() {
 
   const images = useMemo(() => project?.images ?? [], [project]);
   const hasImages = images.length > 0;
+  const isVideo = (item) => item.type === 'video' || item.src.toLowerCase().endsWith('.mp4');
 
   useEffect(() => {
     setCurrentImage(0);
@@ -122,14 +123,30 @@ function ProjectDetail() {
                     imageRefs.current[index] = element;
                   }}
                 >
-                  <button
-                    className="gallery-image-button"
-                    type="button"
-                    onClick={() => setLightboxImage(image)}
-                    aria-label={`Ver en pantalla completa: ${image.alt}`}
-                  >
-                    <img className="gallery-image" src={image.src} alt={image.alt} />
-                  </button>
+                  {isVideo(image) ? (
+                    <div className="gallery-image-button">
+                      <video className="gallery-image gallery-video" src={image.src} controls preload="metadata">
+                        <track kind="captions" />
+                      </video>
+                      <button
+                        className="media-open-button"
+                        type="button"
+                        onClick={() => setLightboxImage(image)}
+                        aria-label={`Ver en pantalla completa: ${image.alt}`}
+                      >
+                        Ver video completo
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      className="gallery-image-button"
+                      type="button"
+                      onClick={() => setLightboxImage(image)}
+                      aria-label={`Ver en pantalla completa: ${image.alt}`}
+                    >
+                      <img className="gallery-image" src={image.src} alt={image.alt} />
+                    </button>
+                  )}
                 </figure>
               ))
             ) : (
@@ -149,7 +166,11 @@ function ProjectDetail() {
                   onClick={() => selectImage(index)}
                   aria-label={`Ver imagen ${index + 1}`}
                 >
-                  <img src={image.src} alt={image.alt} />
+                  {isVideo(image) ? (
+                    <span className="thumbnail-video">Video</span>
+                  ) : (
+                    <img src={image.src} alt={image.alt} />
+                  )}
                 </button>
               ))}
             </div>
@@ -178,7 +199,13 @@ function ProjectDetail() {
             >
               ×
             </button>
-            <img src={lightboxImage.src} alt={lightboxImage.alt} />
+            {isVideo(lightboxImage) ? (
+              <video src={lightboxImage.src} controls autoPlay>
+                <track kind="captions" />
+              </video>
+            ) : (
+              <img src={lightboxImage.src} alt={lightboxImage.alt} />
+            )}
           </div>
         </div>
       )}

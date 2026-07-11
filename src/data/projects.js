@@ -9,16 +9,32 @@ export const projects = [
       'Aplicacion movil y un panel de administracion de avisos para el departamento de ISC del Tecnologico de Tehuacan. Integra Flutter, Node.js, Express, PostgreSQL y Firebase Cloud Messaging. Incluye autenticacion JWT, segmentacion por intereses, envio de notificaciones push y despliegue del backend en Oracle Cloud con Nginx y SSL.',
     images: [
       {
-        src: '/projects/app-avisos/2.jpeg',
-        alt: 'Aplicacion movil de la app de avisos ISC',
+        src: '/projects/app-avisos/1.jpg',
+        alt: 'Primera captura movil de la app de avisos ISC',
       },
       {
-        src: '/projects/app-avisos/1.jpg',
-        alt: 'Captura de notificaciones en la app de avisos ISC',
+        src: '/projects/app-avisos/2.jpeg',
+        alt: 'Segunda captura movil de la app de avisos ISC',
+      },
+      {
+        src: '/projects/app-avisos/2.jpg',
+        alt: 'Tercera captura movil de la app de avisos ISC',
+      },
+      {
+        src: '/projects/app-avisos/3.jpg',
+        alt: 'Cuarta captura movil de la app de avisos ISC',
       },
       {
         src: '/projects/app-avisos/panel.jpg',
-        alt: 'Panel administrativo de la app de avisos ISC',
+        alt: 'Primera captura del panel administrativo de avisos ISC',
+      },
+      {
+        src: '/projects/app-avisos/panel2.jpg',
+        alt: 'Segunda captura del panel administrativo de avisos ISC',
+      },
+      {
+        src: '/projects/app-avisos/panel3.jpg',
+        alt: 'Tercera captura del panel administrativo de avisos ISC',
       },
     ],
     repoUrl: 'https://github.com/DiegoMondragonM',
@@ -112,9 +128,31 @@ export const projects = [
     description:
       'Practicas IoT con ESP32, MQTT y sensores para comunicacion entre dispositivos, monitoreo de datos y control basico de actuadores en tiempo real.',
     fullDescription:
-      'Conjunto de practicas IoT con ESP32, sensores y actuadores, usando C++, MicroPython y MQTT. Los proyectos exploran comunicacion en tiempo real entre dispositivos, monitoreo de datos y control basico de actuadores.',
-    images: [],
-    repoUrl: 'https://github.com/DiegoMondragonM',
+      'Conjunto de practicas IoT con ESP32, sensores y actuadores, usando C++, IDE Arduino, AWS IoT Core y MQTT. Los proyectos exploran comunicacion en tiempo real entre dispositivos, monitoreo de datos y control basico de actuadores.',
+    images: [
+      {
+        src: '/projects/iot_proyects/1.jpg',
+        alt: 'Practica IoT con ESP32 y sensores',
+      },
+      {
+        src: '/projects/iot_proyects/2.jpg',
+        alt: 'Conexion de componentes para proyecto IoT con ESP32',
+      },
+      {
+        src: '/projects/iot_proyects/3.jpg',
+        alt: 'Monitoreo de datos en practica IoT',
+      },
+      {
+        src: '/projects/iot_proyects/4.jpg',
+        alt: 'Configuracion de comunicacion MQTT en proyecto IoT',
+      },
+      {
+        src: '/projects/iot_proyects/5.jpg',
+        alt: 'Prueba de actuadores con ESP32',
+      },
+    ],
+    repoUrl: 'https://github.com/DiegoMondragonM/internet-of-things.git',
+    repoNote: 'La mayoria de los proyectos de este repositorio se encuentran en la rama master.',
   },
   {
     id: 'docker-crud',
@@ -148,7 +186,29 @@ export const projects = [
       'Diseno conceptual de sistema de entrega y monitoreo con dron, comunicacion MQTT, geolocalizacion y arquitectura IoT. Proyecto reconocido en InnovaTecNM.',
     fullDescription:
       'Diseno conceptual de un sistema de entrega y monitoreo con dron, comunicacion MQTT, geolocalizacion y arquitectura IoT. Se uso IA generativa como apoyo para documentacion tecnica, analisis de componentes, flujo de comunicacion y organizacion del proyecto. Participacion reconocida en InnovaTecNM.',
-    images: [],
+    images: [
+      {
+        src: '/projects/Aviren/1.jpg',
+        alt: 'Vista conceptual del proyecto AVIREN',
+      },
+      {
+        src: '/projects/Aviren/2.jpg',
+        alt: 'Arquitectura o presentacion del prototipo AVIREN',
+      },
+      {
+        type: 'video',
+        src: '/projects/Aviren/3.mp4',
+        alt: 'Video demostrativo del prototipo AVIREN',
+      },
+      {
+        src: '/projects/Aviren/4.jpg',
+        alt: 'Evidencia visual del proyecto AVIREN',
+      },
+      {
+        src: '/projects/Aviren/5.jpg',
+        alt: 'Detalle del prototipo IoT con dron AVIREN',
+      },
+    ],
     repoUrl: 'https://github.com/DiegoMondragonM',
   },
 ];
