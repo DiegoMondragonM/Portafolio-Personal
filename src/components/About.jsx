@@ -3,7 +3,6 @@ function About() {
     <section id="sobre-mi" className="section section-muted">
       <div className="container about-layout">
         <div className="section-heading">
-          <p className="eyebrow">Perfil</p>
           <h2>Sobre mi</h2>
         </div>
         <div id="contacto" className="about-content">

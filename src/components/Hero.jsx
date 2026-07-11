@@ -2,7 +2,6 @@ function Hero() {
   return (
     <section id="inicio" className="hero section">
       <div className="container hero-content">
-        <p className="eyebrow">Portafolio personal</p>
         <h1>Diego Mondragon Montes</h1>
         <h2>Estudiante de Ingenieria en Sistemas Computacionales | Backend · Cloud · IoT</h2>
         <p className="hero-description">

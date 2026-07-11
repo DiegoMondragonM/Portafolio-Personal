@@ -5,7 +5,6 @@ function Skills() {
     <section id="habilidades" className="section">
       <div className="container">
         <div className="section-heading">
-          <p className="eyebrow">Stack tecnico</p>
           <h2>Habilidades</h2>
         </div>
         <div className="skills-grid">

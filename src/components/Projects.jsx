@@ -13,7 +13,6 @@ function Projects() {
     <section id="proyectos" className="section section-muted">
       <div className="container">
         <div className="section-heading">
-          <p className="eyebrow">Trabajo reciente</p>
           <h2>Proyectos</h2>
         </div>
         <div className="projects-grid">
@@ -58,7 +57,6 @@ function Projects() {
           >
             <div className="repo-modal-header">
               <div>
-                <p className="eyebrow">Repositorios</p>
                 <h3 id="repo-modal-title">{repoModalProject.title}</h3>
               </div>
               <button className="modal-close" type="button" onClick={closeRepoModal} aria-label="Cerrar ventana">

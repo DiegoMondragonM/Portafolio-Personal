@@ -75,7 +75,6 @@ function ProjectDetail() {
     return (
       <section className="project-detail section">
         <div className="container detail-narrow">
-          <p className="eyebrow">Proyecto no encontrado</p>
           <h1>No encontramos este proyecto</h1>
           <p className="detail-description">
             La ruta no coincide con ningun proyecto disponible en el portafolio.
@@ -96,7 +95,6 @@ function ProjectDetail() {
         </button>
 
         <div className="detail-header">
-          <p className="eyebrow">Detalle de proyecto</p>
           <h1>{project.title}</h1>
           <p className="detail-description">{project.fullDescription}</p>
         </div>
