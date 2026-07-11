@@ -208,6 +208,10 @@ export const projects = [
         src: '/projects/Aviren/5.jpg',
         alt: 'Detalle del prototipo IoT con dron AVIREN',
       },
+      {
+        src: '/projects/Aviren/6.jpg',
+        alt: 'Captura adicional del proyecto AVIREN',
+      },
     ],
     repoUrl: 'https://github.com/DiegoMondragonM',
   },
