@@ -7,10 +7,11 @@ function About() {
         </div>
         <div id="contacto" className="about-content">
           <p>
-            Soy estudiante de Ingenieria en Sistemas Computacionales proximo a egresar. He
-            desarrollado proyectos con Node.js, Express, PostgreSQL, MySQL, Nginx, PM2, Docker,
-            Flutter y ESP32. Busco residencia profesional o practicas en backend, cloud,
-            infraestructura, soporte TI o IoT.
+            Soy estudiante de Ingenieria en Sistemas Computacionales, proximo a egresar, con
+            experiencia practica en el desarrollo de aplicaciones backend, infraestructura Linux y
+            soluciones IoT. He desarrollado proyectos utilizando Node.js, Express, PostgreSQL,
+            MySQL, Docker, Nginx, PM2, Flutter y ESP32. Me motiva aprender nuevas tecnologias,
+            resolver problemas reales y contribuir al desarrollo de soluciones que generen valor.
           </p>
           <div className="about-details" aria-label="Resumen profesional">
             <div>
