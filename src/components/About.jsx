@@ -1,42 +1,21 @@
-function About() {
-  return (
-    <section id="sobre-mi" className="section section-muted">
-      <div className="container about-layout">
-        <div className="section-heading">
-          <h2>Sobre mi</h2>
-        </div>
-        <div id="contacto" className="about-content">
-          <p>
-            Soy estudiante de Ingenieria en Sistemas Computacionales, proximo a egresar, con
-            experiencia practica en el desarrollo de aplicaciones backend, infraestructura Linux y
-            soluciones IoT. He desarrollado proyectos utilizando Node.js, Express, PostgreSQL,
-            MySQL, Docker, Nginx, PM2, Flutter y ESP32. Me motiva aprender nuevas tecnologias,
-            resolver problemas reales y contribuir al desarrollo de soluciones que generen valor.
-          </p>
-          <div className="about-details" aria-label="Resumen profesional">
-            <div>
-              <h3>Experiencia</h3>
-              <p>
-                Auxiliar de Sistemas en Refaccionaria Caballito de la Fuerza, con trabajo en
-                redes, racks, servidores, cableado estructurado y soporte tecnico.
-              </p>
-            </div>
-            <div>
-              <h3>Educacion</h3>
-              <p>
-                Ingenieria en Sistemas Computacionales en el Instituto Tecnologico de Tehuacan.
-              </p>
-            </div>
-          </div>
-          <div className="contact-list" aria-label="Datos de contacto">
-            <a href="mailto:momd0308@gmail.com">momd0308@gmail.com</a>
-            <a href="tel:+522381212862">+52 238 121 2862</a>
-            <span>Tehuacan, Puebla</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+import { portfolioUrl } from '../data/projects.js';
+import Icon from './Icon.jsx';
 
-export default About;
+export default function About() {
+  return <section id="sobre-mi" className="section">
+    <div className="container split-section">
+      <h2>Sobre mí</h2>
+      <div className="about-content">
+        <h3>Ingeniero en Sistemas Computacionales</h3>
+        <p>Me formé en el Instituto Tecnológico de Tehuacán. En AT&T México descubrí cuánto puede aportar una herramienta pequeña al trabajo diario de un equipo: una consulta reutilizable, un dashboard o una alerta a tiempo.</p>
+        <p>Me interesa desarrollar software backend y full stack, automatizar procesos y seguir aprendiendo sobre infraestructura Linux y cloud. Estoy abierto a oportunidades Junior o Entry Level en CDMX, Estado de México y remoto.</p>
+        <address id="contacto" className="contact-list">
+          <a href="mailto:momd0308@gmail.com"><Icon name="mail" />momd0308@gmail.com</a>
+          <a href="tel:+522381212862">+52 238 121 2862</a>
+          <a target="_blank" rel="noreferrer" href="https://github.com/DiegoMondragonM"><Icon name="github" />GitHub</a>
+          <a href={portfolioUrl}>Portafolio <Icon name="arrow-up-right" size={15} /></a>
+        </address>
+      </div>
+    </div>
+  </section>;
+}

@@ -8,7 +8,7 @@ function App() {
   return (
     <>
       <Navbar />
-      <main>
+      <main id="contenido">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects/:id" element={<ProjectDetail />} />

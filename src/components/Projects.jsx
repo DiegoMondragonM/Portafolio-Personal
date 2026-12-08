@@ -1,87 +1,40 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { projects } from '../data/projects.js';
+import { categories, projects } from '../data/projects.js';
+import Icon from './Icon.jsx';
+import ProjectLinks from './ProjectLinks.jsx';
 
-function Projects() {
-  const [repoModalProject, setRepoModalProject] = useState(null);
-
-  const closeRepoModal = () => {
-    setRepoModalProject(null);
-  };
-
-  return (
-    <section id="proyectos" className="section section-muted">
-      <div className="container">
-        <div className="section-heading">
-          <h2>Proyectos</h2>
-        </div>
-        <div className="projects-grid">
-          {projects.map((project) => (
-            <article className="project-card" key={project.title}>
-              <div>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-              </div>
-              <div className="tags" aria-label={`Stack de ${project.title}`}>
-                {project.stack.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
-              <div className="project-actions">
-                <Link className="card-link-primary" to={`/projects/${project.id}`}>
-                  Ver proyecto
-                </Link>
-                {project.repoLinks || project.repoNote ? (
-                  <button className="repo-trigger" type="button" onClick={() => setRepoModalProject(project)}>
-                    Ver repositorio
-                  </button>
-                ) : (
-                  <a href={project.repoUrl} target="_blank" rel="noreferrer">
-                    Ver repositorio
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-
-      {repoModalProject && (
-        <div className="modal-backdrop" role="presentation" onClick={closeRepoModal}>
-          <div
-            className="repo-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="repo-modal-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="repo-modal-header">
-              <div>
-                <h3 id="repo-modal-title">{repoModalProject.title}</h3>
-              </div>
-              <button className="modal-close" type="button" onClick={closeRepoModal} aria-label="Cerrar ventana">
-                ×
-              </button>
-            </div>
-            {repoModalProject.repoNote && <p className="repo-note">{repoModalProject.repoNote}</p>}
-            <div className="repo-options">
-              {(repoModalProject.repoLinks ?? [
-                {
-                  label: 'Repositorio',
-                  url: repoModalProject.repoUrl,
-                },
-              ]).map((repo) => (
-                  <a key={repo.url} href={repo.url} target="_blank" rel="noreferrer">
-                    <span>{repo.label}</span>
-                    <small>{repo.url.replace('https://github.com/', '')}</small>
-                  </a>
-                ))}
-            </div>
-          </div>
-        </div>
-      )}
-    </section>
-  );
+function ProjectCard({ project }) {
+  const { id, title, description, status, category, stack, images, cover } = project;
+  const preview = cover ?? images[0];
+  const path = '/projects/' + id;
+  return <article className="project-card">
+    {preview && <Link className="project-preview" to={path} aria-label={'Ver proyecto ' + title}>
+      <img loading="lazy" decoding="async" src={'/previews/' + id + '.webp'} alt={preview.alt} />
+    </Link>}
+    <div className="card-content">
+      <div className="card-meta"><span>{category}</span><span className={'status' + (status === 'Terminado' ? ' complete' : '')}>{status}</span></div>
+      <h3><Link to={path}>{title}</Link></h3><p>{description}</p>
+      <div className="tags">{stack.map(tag => <span key={tag}>{tag}</span>)}</div>
+      <details className="card-details"><summary>Contribución técnica</summary><p>{project.contribution}</p>
+        <ul>{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
+        {project.challenge && <p>{project.challenge}</p>}
+      </details>
+      <div className="project-actions"><Link className="card-link-primary" to={path}>Ver proyecto <Icon name="arrow-up-right" size={14} /></Link><ProjectLinks project={project} /></div>
+    </div>
+  </article>;
 }
 
-export default Projects;
+export default function Projects() {
+  const [category, setCategory] = useState('Todos');
+  const visible = category === 'Todos' ? projects : projects.filter(project => project.category === category);
+  return <section id="proyectos" className="section project-section">
+    <div className="container">
+      <div className="section-bar"><h2>Proyectos</h2><span className="project-count" aria-live="polite">{visible.length} proyectos</span></div>
+      <div className="category-filter" role="group" aria-label="Filtrar proyectos por categoría">
+        {['Todos', ...categories].map(name => <button key={name} aria-pressed={name === category} onClick={() => setCategory(name)}>{name}</button>)}
+      </div>
+      <div className="projects-grid">{visible.map(project => <ProjectCard key={project.id} project={project} />)}</div>
+    </div>
+  </section>;
+}

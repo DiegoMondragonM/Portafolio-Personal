@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { projects } from '../data/projects.js';
+import ProjectLinks from '../components/ProjectLinks.jsx';
 
 function ProjectDetail() {
   const { id } = useParams();
@@ -10,6 +11,7 @@ function ProjectDetail() {
   const [lightboxImage, setLightboxImage] = useState(null);
   const galleryRef = useRef(null);
   const imageRefs = useRef([]);
+  const lightbox = useRef(null);
 
   const images = useMemo(() => project?.images ?? [], [project]);
   const hasImages = images.length > 0;
@@ -17,6 +19,8 @@ function ProjectDetail() {
 
   useEffect(() => {
     setCurrentImage(0);
+    setLightboxImage(null);
+    window.scrollTo({ top: 0, behavior: 'instant' });
     galleryRef.current?.scrollTo({ top: 0 });
   }, [id]);
 
@@ -25,14 +29,7 @@ function ProjectDetail() {
       return undefined;
     }
 
-    const closeOnEscape = (event) => {
-      if (event.key === 'Escape') {
-        setLightboxImage(null);
-      }
-    };
-
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
+    lightbox.current?.showModal();
   }, [lightboxImage]);
 
   const handleGalleryScroll = () => {
@@ -91,13 +88,14 @@ function ProjectDetail() {
   return (
     <section className="project-detail section">
       <div className="container detail-layout">
-        <button className="back-button" type="button" onClick={() => navigate(-1)}>
+        <button className="back-button" type="button" onClick={() => window.history.state?.idx > 0 ? navigate(-1) : navigate('/#proyectos')}>
           ← Regresar
         </button>
 
         <div className="detail-header">
+          <div className="card-meta"><span>{project.category}</span><span className="status">{project.status}</span></div>
           <h1>{project.title}</h1>
-          <p className="detail-description">{project.fullDescription}</p>
+          <p className="detail-description">{project.description}</p>
         </div>
 
         <div className="detail-tags tags" aria-label={`Stack de ${project.title}`}>
@@ -106,7 +104,12 @@ function ProjectDetail() {
           ))}
         </div>
 
-        <div className="gallery" aria-label={`Galeria de ${project.title}`}>
+        <div className="case-notes">
+          <div><h2>Funcionalidades implementadas</h2><ul>{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul></div>
+          <div><h2>Mi contribución</h2><p>{project.contribution}</p></div>
+          {project.challenge && <div><h2>Reto técnico</h2><p>{project.challenge}</p></div>}
+        </div>
+        <div className="gallery" aria-label={`Galería de ${project.title}`}>
           <div
             className="gallery-stage"
             ref={galleryRef}
@@ -125,13 +128,11 @@ function ProjectDetail() {
                 >
                   {isVideo(image) ? (
                     <div className="gallery-image-button">
-                      <video className="gallery-image gallery-video" src={image.src} controls preload="metadata">
-                        <track kind="captions" />
-                      </video>
+                      <video className="gallery-image gallery-video" aria-label={image.alt} src={image.src} controls playsInline preload="metadata" />
                       <button
                         className="media-open-button"
                         type="button"
-                        onClick={() => setLightboxImage(image)}
+                        onClick={event => { event.currentTarget.parentElement.querySelector('video')?.pause(); setLightboxImage(image); }}
                         aria-label={`Ver en pantalla completa: ${image.alt}`}
                       >
                         Ver video completo
@@ -144,14 +145,14 @@ function ProjectDetail() {
                       onClick={() => setLightboxImage(image)}
                       aria-label={`Ver en pantalla completa: ${image.alt}`}
                     >
-                      <img className="gallery-image" src={image.src} alt={image.alt} />
+                      <img className="gallery-image" loading="lazy" src={image.src} alt={image.alt} />
                     </button>
                   )}
                 </figure>
               ))
             ) : (
               <div className="gallery-placeholder">
-                <span>Sin imagenes disponibles</span>
+                <span>Sin capturas disponibles</span>
               </div>
             )}
           </div>
@@ -177,37 +178,30 @@ function ProjectDetail() {
           )}
         </div>
 
-        <a className="button button-secondary detail-repo" href={project.repoUrl} target="_blank" rel="noreferrer">
-          Ver repositorio
-        </a>
+        <div className="project-actions"><ProjectLinks project={project} /></div>
       </div>
 
       {lightboxImage && (
-        <div className="image-lightbox" role="presentation" onClick={() => setLightboxImage(null)}>
+        <dialog ref={lightbox} className="image-lightbox" aria-label="Vista ampliada" onClose={() => setLightboxImage(null)} onClick={event => { if (event.target === lightbox.current) lightbox.current.close(); }}>
           <div
             className="image-lightbox-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Vista ampliada de captura de pantalla"
             onClick={(event) => event.stopPropagation()}
           >
             <button
               className="lightbox-close"
               type="button"
-              onClick={() => setLightboxImage(null)}
+              onClick={() => lightbox.current.close()}
               aria-label="Cerrar vista ampliada"
             >
               ×
             </button>
             {isVideo(lightboxImage) ? (
-              <video src={lightboxImage.src} controls autoPlay>
-                <track kind="captions" />
-              </video>
+              <video src={lightboxImage.src} aria-label={lightboxImage.alt} controls playsInline autoPlay />
             ) : (
               <img src={lightboxImage.src} alt={lightboxImage.alt} />
             )}
           </div>
-        </div>
+        </dialog>
       )}
     </section>
   );
